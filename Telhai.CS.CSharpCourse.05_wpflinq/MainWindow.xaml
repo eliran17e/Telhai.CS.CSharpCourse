@@ -1,0 +1,73 @@
+﻿<Window x:Class="Telhai.CS.CSharpCourse._05_wpflinq.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Telhai.CS.CSharpCourse._05_wpflinq"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="3*"/>
+            <RowDefinition Height="28*"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200px"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Header -->
+        <Label Name="lbl" 
+               Grid.ColumnSpan="2" 
+               Content="Songs" 
+               FontSize="20"
+               HorizontalAlignment="Stretch"
+               Background="AliceBlue"
+               VerticalAlignment="Top" />
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Background="AliceBlue" Margin="0,10,0,-10">
+            <!-- Left Panel with all buttons -->
+        <StackPanel Background="AliceBlue" Grid.Row="1">
+
+            <!-- Load / Delete -->
+            <Button Name="btnLoad" Margin="5" Content="Load Songs" Click="btnLoad_Click"/>
+            <Button Name="btnDelete" Margin="5" Content="Delete Song" Click="btnDelete_Click"/>
+
+            <!-- Add Song -->
+            <Label Content="Artist:" Margin="5"/>
+            <TextBox Name="txtArtist" Margin="5"/>
+
+            <Label Content="Title:" Margin="5"/>
+            <TextBox Name="txtTitle" Margin="5"/>
+
+            <Label Content="Duration (1-10):" Margin="5"/>
+            <TextBox Name="txtDuration" Margin="5"/>
+
+            <Button Name="btnAddSong" Margin="5" Content="Add Song" Click="btnAddSong_Click"/>
+
+            <!-- Search -->
+            <Label Content="Search:" Margin="5"/>
+            <TextBox Name="txtSearch" Margin="5"/>
+            <Button Name="btnSearch" Margin="5" Content="Search" Click="btnSearch_Click"/>
+            <Button Name="btnClearSearch" Margin="5" Content="Clear Search" Click="btnClearSearch_Click"/>
+
+            <!-- Sort / LINQ -->
+            <Button Name="btnSortDuration" Margin="5" Content="Sort by Duration" Click="btnSortDuration_Click"/>
+
+            <!-- FIXED: removed '<' character -->
+            <Button Name="btnShortHits" Margin="5" Content="Short Hits (under 3 min)" Click="btnShortHits_Click"/>
+
+            <Button Name="btnGroupByArtist" Margin="5" Content="Group By Artist" Click="btnGroupByArtist_Click"/>
+            <Button Name="btnStats" Margin="5" Content="Show LINQ Statistics" Click="btnStats_Click"/>
+
+            </StackPanel>
+        </ScrollViewer>
+        <!-- Songs List -->
+        <ListBox Name="songsListBox" 
+                 Background="WhiteSmoke" 
+                 Grid.Column="1" 
+                 Grid.Row="1" />
+
+    </Grid>
+</Window>
